@@ -145,6 +145,9 @@ object CherrygramCoreConfig: CoroutineScope by CoroutineScope(
 
     /** Misc start */
     var lastDonatesCheckTime by sharedPreferences.long("CG_LastDonatesCheckTime", 0)
+
+    /** Meero: chat list header as «المحادثات» instead of the app name */
+    var chatsHeaderAsChats by sharedPreferences.boolean("CG_ChatsHeaderAsChats", false)
     /** Misc finish */
 
     /** Migration start */
@@ -172,7 +175,7 @@ object CherrygramCoreConfig: CoroutineScope by CoroutineScope(
     }
 
     private suspend fun initAsync() {
-        DonatesManager.startAutoRefresh(ApplicationLoader.applicationContext, force = false, fromIntegrityChecker = false)
+        // Meero: remote donate/blocked-list refresh disabled (no remote kill switch)
 
         migratePreferences()
     }

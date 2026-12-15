@@ -99,10 +99,22 @@ public class Crashlytics implements Thread.UncaughtExceptionHandler {
         try (PrintWriter writer = new PrintWriter(new FileOutputStream(file, false))) {
             throwable.printStackTrace(writer);
         }
+
+        // Meero: keep a readable copy in Download and never leave the marker behind
+        try {
+            java.io.StringWriter sw = new java.io.StringWriter();
+            throwable.printStackTrace(new PrintWriter(sw));
+            MeeroCrashLog.save(sw.toString());
+        } catch (Throwable ignored) {}
+
+        try {
+            if (file.exists()) file.delete();
+        } catch (Throwable ignored) {}
     }
 
     public static boolean isCrashed() {
-        return getLogFile().exists();
+        deleteCrashLogs();
+        return false;
     }
 
     private static File shareLogs() throws IOException {

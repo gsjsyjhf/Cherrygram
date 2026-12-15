@@ -92,6 +92,7 @@ public class CrashReportBottomSheet extends OnceBottomSheetHelper {
     }
 
     public static void checkBottomSheet(BaseFragment fragment) {
+        if (true) return; // Meero: the crash sheet is never shown
         try {
             CrashReportBottomSheet dialog = new CrashReportBottomSheet(fragment);
             dialog.setCancelable(false);

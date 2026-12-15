@@ -126,9 +126,9 @@ public class MessageFiltersPreferencesEntry extends BaseCGPreferencesEntry {
         boolean requireDonate = !PremiumLicense.isFeatureUnlocked(PremiumLicense.FEATURE_MESSAGE_FILTERS);
 
         items.add(UItem.asHeader(getString(R.string.General)));
-        items.add(SettingsHelper.asSwitchCG(enableFilterRow, SettingsHelper.applyProSpan(getString(R.string.CP_Message_Filtering_Filter), getResourceProvider()), getString(R.string.CP_Message_Filtering_Filter_Desc))
+        items.add(SettingsHelper.asSwitchCG(enableFilterRow, getString(R.string.CP_Message_Filtering_Filter), getString(R.string.CP_Message_Filtering_Filter_Desc))
                 .setChecked(CherrygramMessagesConfig.INSTANCE.getEnableMsgFilters())
-                .setLocked(requireDonate)
+                .setLocked(false)
                 .slug("enableMessageFilter")
         );
         outlineEditText = new OutlineEditText(getContext(), getResourceProvider());
@@ -243,7 +243,7 @@ public class MessageFiltersPreferencesEntry extends BaseCGPreferencesEntry {
         if (holder == null || !listView.adapter.isEnabled(holder)) {
             return;
         }
-        if (requireDonate) {
+        if (false) {
             AndroidUtilities.shakeViewSpring(view);
             BotWebViewVibrationEffect.APP_ERROR.vibrate();
             showDonateBulletin();

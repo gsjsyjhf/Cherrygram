@@ -63,6 +63,8 @@ public class GeneralPreferencesEntry extends BaseCGPreferencesEntry {
     private final int useSystemFontsRow = 15;
     private final int tabledModeRow = 16;
 
+    private final int chatsTitleRow = 19;
+
     private final int downloadSpeedBoostRow = 17;
     private final int uploadSpeedBoostRow = 18;
     private final int slowNetworkMode = 19;
@@ -86,6 +88,12 @@ public class GeneralPreferencesEntry extends BaseCGPreferencesEntry {
 
     @Override
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        items.add(SettingsHelper.asSwitchCG(chatsTitleRow, "عنوان المحادثات", "عند التفعيل يظهر عنوان «المحادثات»، وعند الإيقاف يظهر «Meerogram»")
+                .setChecked(CherrygramCoreConfig.INSTANCE.getChatsHeaderAsChats())
+                .slug("chatsHeaderTitle")
+        );
+        items.add(UItem.asShadow(null));
+
         items.add(UItem.asHeader(getString(R.string.LiteMode)));
         items.add(UItem.asButton(animationsRow, getString(R.string.EP_NavigationAnimation), getAnimationValue())
                 .slug("navigation")
@@ -241,6 +249,10 @@ public class GeneralPreferencesEntry extends BaseCGPreferencesEntry {
 
                 showRestartBulletin();
             });
+        } else if (item.id == chatsTitleRow) {
+            CherrygramCoreConfig.INSTANCE.setChatsHeaderAsChats(!CherrygramCoreConfig.INSTANCE.getChatsHeaderAsChats());
+            SettingsHelper.updateCheckState(view, CherrygramCoreConfig.INSTANCE.getChatsHeaderAsChats());
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
         } else if (item.id == actionbarCrossfadeRow) {
             CherrygramCoreConfig.INSTANCE.setActionbarCrossfade(!CherrygramCoreConfig.INSTANCE.getActionbarCrossfade());
             SettingsHelper.updateCheckState(view, CherrygramCoreConfig.INSTANCE.getActionbarCrossfade());

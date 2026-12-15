@@ -69,11 +69,11 @@ public class MessageMenuPreferencesEntry extends BaseCGPreferencesEntry {
                     SettingsHelper.asSwitchCG
                             (
                                     enableNewMessageMenuRow,
-                                    applyProSpan(getString(R.string.CP_BlurMessageMenu), getResourceProvider()),
+                                    getString(R.string.CP_BlurMessageMenu),
                                     getString(R.string.CP_BlurMessageMenu_Desc)
                             )
                     .setChecked(CherrygramMessagesConfig.INSTANCE.getBlurMessageMenuBackground())
-                    .setLocked(requireDonate)
+                    .setLocked(false)
                     .slug("iosMsgMenu")
             );
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -128,11 +128,11 @@ public class MessageMenuPreferencesEntry extends BaseCGPreferencesEntry {
                 SettingsHelper.asSwitchCG
                         (
                             messageMenuItemsCompactViewRow,
-                            applyProSpan(getString(R.string.CP_MessageMenuCompactLayout), getResourceProvider()),
+                            getString(R.string.CP_MessageMenuCompactLayout),
                             getString(R.string.CP_MessageMenuCompactLayout_Desc) + "\n\n" + getString(R.string.CP_MessageMenuCompactLayout_Dot)
                         )
                 .setChecked(CherrygramMessagesConfig.INSTANCE.getMsgMenuItemsCompactView())
-                .setLocked(requireDonate2)
+                .setLocked(false)
                 .slug("compactMsgMenu")
         );
         items.add(UItem.asShadow(null));
@@ -152,7 +152,7 @@ public class MessageMenuPreferencesEntry extends BaseCGPreferencesEntry {
         if (holder == null || !listView.adapter.isEnabled(holder)) {
             return;
         }
-        if (requireDonate && item.id != messageMenuItemsRow) {
+        if (false && item.id != messageMenuItemsRow) {
             AndroidUtilities.shakeViewSpring(view);
             BotWebViewVibrationEffect.APP_ERROR.vibrate();
             showDonateBulletin();

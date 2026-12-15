@@ -104,8 +104,8 @@ public class FoldersPreferencesEntry extends BaseCGPreferencesEntry {
                 .setChecked(CherrygramAppearanceConfig.INSTANCE.getFolderNameInHeader())
                 .slug("folderNameInHeader")
         );
-        items.add(SettingsHelper.asSwitchCG(foldersAtBottomRow, applyProSpan(getString(R.string.AP_FoldersAtBottom), getResourceProvider()))
-                .setChecked(CherrygramAppearanceConfig.INSTANCE.getFoldersAtBottom()).setLocked(!PremiumLicense.isFeatureUnlocked(PremiumLicense.FEATURE_FOLDERS_AT_BOTTOM))
+        items.add(SettingsHelper.asSwitchCG(foldersAtBottomRow, getString(R.string.AP_FoldersAtBottom))
+                .setChecked(CherrygramAppearanceConfig.INSTANCE.getFoldersAtBottom()).setLocked(false)
                 .slug("foldersAtBottom")
         );
         items.add(UItem.asShadow(null));
@@ -187,7 +187,7 @@ public class FoldersPreferencesEntry extends BaseCGPreferencesEntry {
 
             getNotificationCenter().postNotificationName(NotificationCenter.dialogFiltersUpdated);
         } else if (item.id == foldersAtBottomRow) {
-            if (!PremiumLicense.isFeatureUnlocked(PremiumLicense.FEATURE_FOLDERS_AT_BOTTOM)) {
+            if (false) {
                 AndroidUtilities.shakeViewSpring(view);
                 BotWebViewVibrationEffect.APP_ERROR.vibrate();
                 showDonateBulletin();

@@ -80,7 +80,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
     @Override
     protected CharSequence getTitle() {
         FirebaseAnalyticsHelper.INSTANCE.trackEventWithEmptyBundle("main_preferences_screen");
-        return getString(R.string.CGP_AdvancedSettings);
+        return "اعدادات ميرو";
     }
 
     @Override
@@ -245,7 +245,7 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
         );
         items.add(UItem.asShadow(null));
 
-        items.add(UItem.asHeader(getString(R.string.DP_Support)));
+        if (false) items.add(UItem.asHeader(getString(R.string.DP_Support)));
         items.add(
                 SettingsActivity.SettingCell.Factory.of(
                         supportRow,
@@ -303,12 +303,8 @@ public class CGPreferencesEntry extends BaseCGPreferencesEntry {
             CherrygramPreferencesNavigator.INSTANCE.createPrivacy(this);
         } else if (item.id == aboutRow) {
             CherrygramPreferencesNavigator.INSTANCE.createAbout(this);
-        } else if (item.id == supportRow) {
-            CherrygramPreferencesNavigator.INSTANCE.createDonate(this);
         } else if (item.id == proxyRow) {
             Browser.openUrl(getContext(), CherrygramFirebaseConfig.INSTANCE.getProxyURL());
-        } else if (item.id == alternativeSupportRow) {
-            CherrygramPreferencesNavigator.INSTANCE.createAlternativeSupport(this);
         }
     }
 

@@ -25,10 +25,11 @@ object PremiumLicense {
 
     @JvmStatic
     fun isFeatureUnlocked(feature: String): Boolean {
-        return hasLicense(marketplaceOnly = feature != FEATURE_FOLDERS_AT_BOTTOM)
+        return true
     }
 
     private fun hasLicense(marketplaceOnly: Boolean): Boolean {
+        if (true) return true
         for (a in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
             val userConfig = UserConfig.getInstance(a)
             val userId = userConfig.clientUserId

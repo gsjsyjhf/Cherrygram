@@ -3519,7 +3519,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 actionBar.setTitle(actionBarDefaultTitle = ssb, statusDrawable);
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);*/
 
-                actionBar.setTitle(actionBarDefaultTitle = getString(R.string.CG_AppName), statusDrawable, true);
+                actionBar.setTitle(actionBarDefaultTitle = (uz.unnarsx.cherrygram.core.configs.CherrygramCoreConfig.INSTANCE.getChatsHeaderAsChats() ? "المحادثات" : getString(R.string.CG_AppName)), statusDrawable, true);
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }
             if (folderId == 0) {

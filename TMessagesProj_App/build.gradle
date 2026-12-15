@@ -66,16 +66,16 @@ android {
     signingConfigs {
         debug {
             storeFile file('../Your_Key.jks')
-            storePassword 'Your_Password'
-            keyAlias 'Your_Alias'
-            keyPassword 'Your_Password'
+            storePassword 'MeeroGram2026Key'
+            keyAlias 'meerogram'
+            keyPassword 'MeeroGram2026Key'
         }
 
         release {
             storeFile file('../Your_Key.jks')
-            storePassword 'Your_Password'
-            keyAlias 'Your_Alias'
-            keyPassword 'Your_Password'
+            storePassword 'MeeroGram2026Key'
+            keyAlias 'meerogram'
+            keyPassword 'MeeroGram2026Key'
         }
     }
 

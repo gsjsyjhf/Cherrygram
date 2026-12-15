@@ -1,0 +1,48 @@
+name: Meero source build
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: SDK + NDK
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Check the Meero patches are in place
+        run: |
+          grep -q "19549558" TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.kt
+          grep -q "return true" TMessagesProj/src/main/java/uz/unnarsx/cherrygram/premium/PremiumLicense.kt
+          grep -q "Meerogram" TMessagesProj/src/main/res-cherrygram/values/cg_strings.xml
+          echo "patches OK"
+      - name: Build
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx6g -Dorg.gradle.daemon=false"
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :TMessagesProj_App:assembleAfatRelease --stacktrace 2>&1 | tail -60
+      - name: Collect
+        run: |
+          mkdir -p out
+          find TMessagesProj_App/build/outputs/apk -name "*.apk" -exec cp {} out/ \;
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meero-apk
+          path: out/*
+      - name: Publish
+        run: |
+          f=$(ls out/*.apk | head -1)
+          SRV=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['servers'][0]['name'])")
+          R=$(curl -s -F "file=@$f" "https://$SRV.gofile.io/contents/uploadfile")
+          echo "$R" | python3 -c "import json,sys;d=json.load(sys.stdin);print('GOFILE_LINK='+d['data']['downloadPage'])"
