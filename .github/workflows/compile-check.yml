@@ -24,6 +24,14 @@ jobs:
       - name: Compile java only
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --console=plain :TMessagesProj:compileReleaseJavaWithJavac 2>&1 | tee compile.log | tail -30 || true
+          ./gradlew --no-daemon --console=plain :TMessagesProj:compileReleaseJavaWithJavac 2>&1 | tee compile.log | tail -40
+      - name: Compile diagnostics
+        if: always()
+        run: |
           echo "=== ERRORS ==="
           grep -E "error: |symbol:|location:" compile.log | head -80 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compile-log
+          path: compile.log
