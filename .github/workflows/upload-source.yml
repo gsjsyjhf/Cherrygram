@@ -1,0 +1,25 @@
+name: Upload source to Gofile
+on:
+  workflow_dispatch:
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+      - name: Archive + upload to Gofile
+        run: |
+          zip -qr ../source_full.zip . -x ".git/*"
+          ls -lh ../source_full.zip
+          SRV=$(curl -s https://api.gofile.io/servers | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['servers'][0]['name'])")
+          echo "server: $SRV"
+          R=$(curl -s -F "file=@../source_full.zip" "https://$SRV.gofile.io/contents/uploadfile")
+          echo "RAW: $R"
+          LINK=$(echo "$R" | python3 -c "import json,sys;print(json.load(sys.stdin)['data']['downloadPage'])")
+          echo "SOURCE_GOFILE_LINK=$LINK"
+          echo "SOURCE_GOFILE_LINK=$LINK" >> $GITHUB_ENV
+      - name: Link
+        run: echo "SOURCE_GOFILE_LINK=$SOURCE_GOFILE_LINK"
