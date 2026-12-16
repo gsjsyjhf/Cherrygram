@@ -48,6 +48,7 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stars.ProfileGiftsView;
 import org.telegram.ui.Stars.StarsController;
+import uz.unnarsx.cherrygram.core.configs.CherrygramAppearanceConfig;
 
 import java.util.ArrayList;
 
@@ -270,7 +271,6 @@ public class CGProfileGiftsView extends ProfileGiftsView {
         }
     }
 
-    @Override
     public float getMusicVisibility() {
         if (active && isShown()) {
             return Utilities.clamp01((expandProgress - 0.5f) / 0.4f) * (1.0f - collapseProgress) * (1.0f - actionBarProgress);

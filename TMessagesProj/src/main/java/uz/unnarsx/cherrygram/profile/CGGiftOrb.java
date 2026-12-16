@@ -43,7 +43,7 @@ public class CGGiftOrb {
     public final float[] shapeX = new float[16];
     public final float[] shapeY = new float[16];
     public float heldTargetY;
-    public float size;
+    public float orbitSize;
     public float scaleSpring = 1.0f;
     public boolean initialized;
     public float squish;
@@ -114,7 +114,7 @@ public class CGGiftOrb {
         float squishInv = 1.0f / (1.0f - (this.squish * 0.11f));
         this.homeX = (radiusX * cosAngle - radiusY * sinAngle) * squishInv;
         this.homeY = (radiusX * sinAngle + radiusY * cosAngle) * squishInv + this.orbitY * radiusYMax + (float) Math.sin((time * 1.1f) + this.spinPhase) * radiusYMax * 0.025f;
-        this.size = this.baseSize * ((this.squish * 0.16f) + 0.86f);
+        this.orbitSize = this.baseSize * ((this.squish * 0.16f) + 0.86f);
     }
 
     public void resetRelease() {
@@ -238,7 +238,7 @@ public class CGGiftOrb {
             this.nudgeX = 0.0f;
             this.velY = 0.0f;
             this.velX = 0.0f;
-            this.size = 1.0f;
+            this.orbitSize = 1.0f;
             this.scaleSpring = 1.0f;
             this.spin = 0.0f;
             this.inflate = 0.0f;
