@@ -20,4 +20,11 @@ public class CGProfileAvatarEffectsLayout extends FrameLayout {
 
     public void setStoryRingDim(float dim) {
     }
+
+    public void applyPatternPulse(android.graphics.Canvas canvas, org.telegram.ui.ProfileActivity.TopView topView) {
+    }
+
+    public boolean dispatchGiftTouch(android.view.MotionEvent event) {
+        return false;
+    }
 }
