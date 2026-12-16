@@ -141,7 +141,7 @@ public abstract class CGProfileAvatarEffectsLayout extends FrameLayout implement
     }
 
     @Override
-    public boolean drawChild(Canvas canvas, View child, long drawingTime) {
+    protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
         CGProfileGiftsView giftsView = this.giftsView;
         if (giftsView == null || !(child == this.avatarView || child == this.storyView)) {
             return super.drawChild(canvas, child, drawingTime);
@@ -167,7 +167,7 @@ public abstract class CGProfileAvatarEffectsLayout extends FrameLayout implement
     }
 
     @Override
-    public void onDetachedFromWindow() {
+    protected void onDetachedFromWindow() {
         this.touchMode = 0;
         super.onDetachedFromWindow();
     }
