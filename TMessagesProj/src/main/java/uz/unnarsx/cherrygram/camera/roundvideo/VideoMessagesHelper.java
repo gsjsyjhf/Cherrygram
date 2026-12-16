@@ -19,6 +19,11 @@ import uz.unnarsx.cherrygram.core.configs.CherrygramCameraConfig;
 
 public class VideoMessagesHelper {
 
+    // [Meero restore] ثوابت تخطيط شريط التقريب للفيديو الدائري
+    public static final int CIRCLE_MIN_TOP_MARGIN_DP = 16;
+    public static final int ZOOM_SLIDER_MIN_GAP_DP = 8;
+    public static final float CIRCLE_MIN_FIT_SCALE = 0.5f;
+
     public CameraXController cameraXController;
     private final CameraXController.CameraLifecycle camLifecycle = new CameraXController.CameraLifecycle();
 

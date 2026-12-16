@@ -39,6 +39,11 @@ object FoldersHelper {
         return 0
     }
 
+    // [Meero restore] إزاحة النشرة فوق شريط المجلدات
+    fun getBulletinBottomOffset(activity: DialogsActivity): Int {
+        return org.telegram.messenger.AndroidUtilities.navigationBarHeight + org.telegram.messenger.AndroidUtilities.dp(12f)
+    }
+
     fun setupFilterTabs(
         context: Context,
         contentView: ViewGroup,

@@ -1629,7 +1629,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    private class TopView extends FrameLayout {
+    public class TopView extends FrameLayout {
 
         private int currentColor;
         private Paint paint = new Paint();

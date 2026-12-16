@@ -81,6 +81,44 @@ public class CameraXController implements CherryZoomSliderView.ZoomController {
 
     }
 
+    // ─── [Meero restore] مستمعو انتقال العدسة ───
+    public interface OnLensSwitchStarted {
+        void onLensSwitchStarted();
+    }
+
+    public interface OnLensSettled {
+        void onLensSettled();
+    }
+
+    private OnLensSwitchStarted onLensSwitchStartedListener;
+    private OnLensSettled onLensSettledListener;
+
+    public void setOnLensSwitchStarted(OnLensSwitchStarted listener) {
+        onLensSwitchStartedListener = listener;
+    }
+
+    public void setOnLensSettled(OnLensSettled listener) {
+        onLensSettledListener = listener;
+    }
+
+    void notifyLensSwitchStarted() {
+        if (onLensSwitchStartedListener != null) {
+            try {
+                onLensSwitchStartedListener.onLensSwitchStarted();
+            } catch (Throwable ignore) {
+            }
+        }
+    }
+
+    void notifyLensSettled() {
+        if (onLensSettledListener != null) {
+            try {
+                onLensSettledListener.onLensSettled();
+            } catch (Throwable ignore) {
+            }
+        }
+    }
+
     public boolean isInitiated() {
         return false;
     }

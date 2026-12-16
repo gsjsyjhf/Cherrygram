@@ -17,8 +17,12 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.os.Build;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.widget.LinearLayout;
+
+import java.lang.ref.WeakReference;
 
 import org.telegram.messenger.BaseController;
 import org.telegram.messenger.MessageObject;
@@ -148,6 +152,97 @@ public class MessageMenuHelper extends BaseController {
             return new ActionBarPopupWindow.GapView(context, getMessageMenuGapColor(resourcesProvider));
         }
         return new ActionBarPopupWindow.GapView(context, resourcesProvider);
+    }
+
+    // ─── [Meero restore] واجهة الضغط بنمط iOS — تفعيل تأثيرات الضغط على الرسالة ───
+
+    public static final long LONG_PRESS_DURATION = ViewConfiguration.getLongPressTimeout();
+
+    private WeakReference<View> pressedViewRef = null;
+    private boolean pressActive = false;
+
+    public boolean openMenuByLongPress() {
+        return true;
+    }
+
+    public void activatePress(View cell) {
+        pressedViewRef = cell == null ? null : new WeakReference<>(cell);
+        pressActive = cell != null;
+        if (cell != null) {
+            cell.invalidate();
+        }
+    }
+
+    public void releasePress(View cell) {
+        View pressed = pressedViewRef != null ? pressedViewRef.get() : null;
+        if (pressed != null && (cell == null || pressed == cell)) {
+            pressed.invalidate();
+        }
+        pressActive = false;
+        pressedViewRef = null;
+    }
+
+    public void setMessagePressed(View cell, boolean pressed) {
+        if (pressed) {
+            activatePress(cell);
+        } else {
+            releasePress(cell);
+        }
+    }
+
+    public void applyPressScale(Canvas canvas, ChatMessageCell cell) {
+        if (!pressActive || cell == null) {
+            return;
+        }
+        View pressed = pressedViewRef != null ? pressedViewRef.get() : null;
+        if (pressed != cell) {
+            return;
+        }
+        float scale = 0.95f;
+        float cx = cell.getX() + cell.getNonAnimationTranslationX(false) + cell.getWidth() / 2f;
+        float cy = cell.getY() + cell.getPaddingTop() + cell.getHeight() / 2f;
+        canvas.scale(scale, scale, cx, cy);
+    }
+
+    public boolean onChatListTouchEvent(MotionEvent ev) {
+        return false;
+    }
+
+    public boolean takeChatListCancel() {
+        return false;
+    }
+
+    public long getLongPressDuration() {
+        return LONG_PRESS_DURATION;
+    }
+
+    public boolean checkMenuTextSelectionTap(MotionEvent ev) {
+        return false;
+    }
+
+    public static boolean useNativeBlur() {
+        return false;
+    }
+
+    public void hideMessageView(
+            View originalCell,
+            ChatActivity chatActivity,
+            ChatActivity.ChatActivityAdapter chatAdapter,
+            Activity parentActivity,
+            boolean hide
+    ) {
+        hideMessageView(originalCell, chatActivity, chatAdapter, null, parentActivity, hide, true);
+    }
+
+    public void hideMessageView(
+            View originalCell,
+            ChatActivity chatActivity,
+            ChatActivity.ChatActivityAdapter chatAdapter,
+            Activity parentActivity,
+            boolean hide,
+            boolean animated
+    ) {
+        hideMessageView(originalCell, chatActivity, chatAdapter, null, parentActivity, hide, animated);
     }
 
     public boolean allowNewMessageMenu() {
