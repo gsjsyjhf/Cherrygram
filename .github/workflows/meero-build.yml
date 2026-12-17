@@ -29,7 +29,7 @@ jobs:
           ls $ANDROID_HOME/ndk
       - name: Check the Meero patches are in place
         run: |
-          grep -q "19549558" TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.kt
+          grep -q "19797609" TMessagesProj/src/main/java/uz/unnarsx/cherrygram/Extra.kt
           grep -q "return true" TMessagesProj/src/main/java/uz/unnarsx/cherrygram/premium/PremiumLicense.kt
           grep -q "Meerogram" TMessagesProj/src/main/res-cherrygram/values/cg_strings.xml
           echo "patches OK"
