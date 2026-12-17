@@ -33,11 +33,11 @@ object Extra {
     // https://core.telegram.org/api/obtaining_api_id
 
     fun getAppID() : Int {
-        return 19797609
+        return 19549558
     }
 
     fun getAppHash() : String {
-        return "e8f1567dbbf38944a1391c4d23c34b60"
+        return "9019bf8ff5eaba3413d1e16b7f7f2e0d"
     }
 
     // https://developers.google.com/identity/sms-retriever/verify#computing_your_apps_hash_string
