@@ -3344,6 +3344,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         fillNextCodeParams(params, (TLRPC.auth_SentCode) response);
                     }
                 } else {
+                    if (error.code == -1000 || error.text == null || error.text.isEmpty()) {
+                        needShowAlert("Meero diag", "code=" + error.code + " | " + error.text);
+                    }
                     if (error.text != null) {
                         if (error.text.contains("SESSION_PASSWORD_NEEDED")) {
                             TL_account.getPassword req2 = new TL_account.getPassword();
