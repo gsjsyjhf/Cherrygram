@@ -32,6 +32,9 @@ object CherrygramAppearanceConfig {
     var hideSearchFiled by sharedPreferences.boolean("AP_HideSearchField", true)
     var drawSnowInActionBar by sharedPreferences.boolean("AP_DrawSnowInActionBar2026", true)
     /** Header finish */
+    /** Message menu (PRO) start */
+    var iosMsgMenu by sharedPreferences.boolean("CP_IosMsgMenu", true)
+    /** Message menu (PRO) finish */
 
     /** Appearance start */
     var iconBasedSplash by sharedPreferences.boolean("AP_IconBasedSplash", false)
