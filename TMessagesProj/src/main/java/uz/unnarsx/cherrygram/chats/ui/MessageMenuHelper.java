@@ -210,7 +210,7 @@ public class MessageMenuHelper {
         return false;
     }
 
-    public boolean useNativeBlur() {
+    public static boolean useNativeBlur() {
         return CherrygramMessagesConfig.INSTANCE.getMsgMenuNativeBlur();
     }
 
