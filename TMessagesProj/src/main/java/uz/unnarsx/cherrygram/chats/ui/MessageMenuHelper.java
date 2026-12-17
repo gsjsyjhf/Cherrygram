@@ -206,6 +206,22 @@ public class MessageMenuHelper {
     public void hideMessageView(View view, ChatActivity chatActivity, ChatActivity.ChatActivityAdapter adapter, MessageObject message, Activity parentActivity, boolean animated, boolean fast) {
     }
 
+    public boolean checkMenuTextSelectionTap(android.view.MotionEvent ev) {
+        return false;
+    }
+
+    public boolean useNativeBlur() {
+        return CherrygramMessagesConfig.INSTANCE.getMsgMenuNativeBlur();
+    }
+
+    public void hideMessageView(View view, ChatActivity chatActivity, ChatActivity.ChatActivityAdapter adapter, Activity parentActivity, boolean animated) {
+        hideMessageView(view, chatActivity, adapter, null, parentActivity, animated, false);
+    }
+
+    public void hideMessageView(View view, ChatActivity chatActivity, ChatActivity.ChatActivityAdapter adapter, Activity parentActivity, boolean animated, boolean fast) {
+        hideMessageView(view, chatActivity, adapter, null, parentActivity, animated, fast);
+    }
+
     public void runAfterMenuClosed(Runnable runnable) {
         if (runnable != null) {
             runnable.run();
