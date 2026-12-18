@@ -199,6 +199,9 @@ public class ChatScrimPopupContainerLayout extends LinearLayout {
     }
 
     public void setReactionsTransitionProgress(float v) {
+        if (popupWindowLayout == null) {
+            return;
+        }
         popupWindowLayout.setReactionsTransitionProgress(v);
         if (bottomView != null) {
             bottomView.setAlpha(v);
