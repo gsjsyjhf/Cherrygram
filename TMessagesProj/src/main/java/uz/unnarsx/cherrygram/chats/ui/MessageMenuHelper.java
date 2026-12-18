@@ -229,17 +229,25 @@ public class MessageMenuHelper {
     }
 
     public boolean createMenu(ChatActivity chatActivity, View view, ChatScrimPopupContainerLayout scrimContainer, ReactionsContainerLayout reactionsLayout, MessageObject messageObject, ActionBarPopupWindowLayout popupLayout) {
-        if (!allowNewMessageMenu() || popupLayout == null) {
+        if (!allowNewMessageMenu() || popupLayout == null || scrimContainer == null) {
             return false;
         }
         try {
-            if (reactionsLayout != null && scrimContainer != null) {
+            final boolean hasReactions = reactionsLayout != null;
+            if (hasReactions) {
                 LinearLayout.LayoutParams params = LayoutHelper.createLinear(
                         LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.RIGHT, 0, 50, 0, -20);
                 scrimContainer.addView(reactionsLayout, params);
                 scrimContainer.setReactionsLayout(reactionsLayout);
                 scrimContainer.setClipChildren(false);
             }
+            // The stock path adds/links the popup itself and skips that block for the new menu.
+            // Without setPopupWindowLayout() ReactionsContainerLayout.setTransitionProgress()
+            // NPEs on a null popup while the scrim animator runs.
+            scrimContainer.addView(popupLayout, LayoutHelper.createLinearRelatively(
+                    LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT,
+                    hasReactions ? 16 : 0, 0, hasReactions ? 36 : 0, 0));
+            scrimContainer.setPopupWindowLayout(popupLayout);
             MeeroIosMessageMenu.apply(popupLayout, chatActivity != null ? chatActivity.getResourceProvider() : null, null);
             return true;
         } catch (Throwable t) {
